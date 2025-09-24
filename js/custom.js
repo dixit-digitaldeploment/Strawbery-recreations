@@ -31,84 +31,69 @@ $(document).ready(function () {
 
   $(".main_wrapper").attr("role", "main");
 
-  $(".owl-general .owl-carousel").owlCarousel({
-    loop: true,
-    dots: true,
-    autoplay: true,
-    margin: 10,
-    nav: true,
-    autoWidth: false,
-    items: 1,
-    navText: [
-      '<img src="/wp-content/themes/planeteriaweb/img/arrow_back.svg">',
-      '<img src="/wp-content/themes/planeteriaweb/img/arrow_back.svg">',
-    ],
-    navContainer: ".owl-general .custom-nav",
-    /*responsive:{
-        0:{
-            items: 1
-        },
-        600:{
-            items: 1
-        },
-        1000:{
-            items: 1,
-			    stagePadding: 200
-        }
-    }*/
-  });
-  $(".event-slider .owl-carousel").owlCarousel({
-    loop: true,
-    dots: true,
-    autoplay: true,
-    margin: 32,
-    nav: true,
-    autoWidth: false,
-    items: 3,
-    navText: [
-      '<img src="/wp-content/themes/planeteriaweb/img/arrow_back.svg">',
-      '<img src="/wp-content/themes/planeteriaweb/img/arrow_back.svg">',
-    ],
-    navContainer: ".event-slider .custom-nav",
-    responsive: {
-      0: {
+  jQuery(function ($) {
+    $(".owl-general").each(function () {
+      const $wrap = $(this);
+      const $car = $wrap.find(".owl-carousel");
+
+      // base config
+      let opts = {
+        loop: true,
+        dots: true,
+        autoplay: true,
+        nav: true,
+        margin: 10,
         items: 1,
-      },
-      600: {
-        items: 1,
-      },
-      1000: {
-        items: 3,
-      },
-    },
-  });
-  $(".newsletter-slider .owl-carousel").owlCarousel({
-    loop: true,
-    dots: true,
-    autoplay: true,
-    margin: -5,
-    nav: true,
-    autoWidth: false,
-    center:true,
-    items: 3,
-    navText: [
-      '<img src="/wp-content/themes/planeteriaweb/img/arrow_back.svg">',
-      '<img src="/wp-content/themes/planeteriaweb/img/arrow_back.svg">',
-    ],
-    navContainer: ".newsletter-slider .custom-nav",
-    responsive: {
-      0: {
-        items: 1,
-        margin: 0,
-      },
-      600: {
-        items: 3,
-        margin: 0,
-      },
-      1000: {
-        items: 3,
-      },
-    },
+        autoWidth: false,
+        navText: [
+          '<img src="/wp-content/themes/planeteriaweb/img/arrow_back.svg">',
+          '<img src="/wp-content/themes/planeteriaweb/img/arrow_back.svg">',
+        ],
+        navContainer: $wrap.find(".custom-nav"),
+      };
+
+      // override based on extra class
+      if ($wrap.hasClass("event-slider")) {
+        $.extend(opts, {
+          margin: 32,
+          items: 3,
+          nav: false,
+          responsive: {
+            0: {
+              items: 1,
+            },
+            600: {
+              items: 1,
+            },
+            1000: {
+              items: 3,
+            },
+          },
+        });
+      }
+      if ($wrap.hasClass("newsletter-slider")) {
+        $.extend(opts, {
+          margin: -5,
+          items: 3,
+          center: true,
+          nav: false,
+          responsive: {
+            0: {
+              items: 1,
+              margin: 0,
+            },
+            600: {
+              items: 3,
+              margin: 0,
+            },
+            1000: {
+              items: 3,
+            },
+          },
+        });
+      }
+      $car.owlCarousel(opts);
+    });
   });
 
   // Function to activate the tab based on URL fragment
