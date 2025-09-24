@@ -87,7 +87,7 @@ $breakpoints:( "xs":0, "sm":480px, "md":768px, "lg":992px, "xl":1200px, );
 }
 
 @mixin primary-font {
-    font-family: 'Inter', sans-serif;
+    font-family: "Lexend", sans-serif;
 }
 
 @mixin secondary-font {
@@ -148,12 +148,17 @@ $breakpoints:( "xs":0, "sm":480px, "md":768px, "lg":992px, "xl":1200px, );
 }
 
 //Variables
-$primary:#08164E;
-$secondary:#D8790D;
-$orange:#D8790D;
+$primary:#A6192E;
+$secondary:#F1AC3C;
+$tertiary:#0A7D8C;
+$orange:#D73B14;
+$darkblue:#023E4F;
+$black:#2C2C2C;
+$white:#ffffff;
+$lightgray:#E7E7E7;
+
 $yellow:#ECAF3B;
 $border-color:#D8612E;
-$darkblue:#193369;
 $lightblue:#F0F5FB;
 $red:#D60004;
 $red-hover:#C50105;
@@ -161,14 +166,9 @@ $green:#5B7E15;
 $blue:#004B8F;
 $purple:#7A4090;
 $bg-blue:#14213f;
-$black:#000;
-$white:#ffffff;
 $gray:#555554;
-$lightgray:#F5F5F5;
-$primary-font: 'Inter',
-sans-serif;
-$secondary-font:'DM Sans',
-sans-serif;
+$primary-font:  "Lexend", sans-serif;
+$secondary-font:'DM Sans',sans-serif;
 $shadow:0px 1px 3px 0px rgba(0, 0, 0, 0.15);
 // color paltte - 
 $colors:( "primary":$primary, "secondary":$secondary, "green":#008943, "black":#000, "lightgray":#F5F5F5);
