@@ -2133,6 +2133,90 @@ label.title {
   max-width: 100% !important;
 }
 
+.parks-grid .img_text_card_row {
+  --bs-gutter-x: 12px;
+  row-gap: 24px;
+}
+.parks-grid .img_text_card_row .text-img-wrap {
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.25);
+}
+.parks-grid .img_text_card_row .text-img-wrap .text_card_block {
+  padding: 8px 16px;
+}
+.parks-grid .img_text_card_row .text-img-wrap .text_card_block .meta {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 300;
+}
+.parks-grid .img_text_card_row .text-img-wrap .text_card_block .meta b {
+  font-weight: 500;
+  color: #2C2C2C;
+  display: block;
+}
+.parks-grid .img_text_card_row .text-img-wrap .text_card_block .location a {
+  font-size: 16px;
+}
+
+.single-park .featured-img {
+  border-radius: 15px;
+}
+.single-park section {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.single-park section .meta-box {
+  padding: 24px 16px 24px 32px;
+  border-radius: 15px;
+  background: #0A7D8C;
+}
+.single-park section .meta-box > div {
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: #ffffff;
+}
+.single-park section .meta-box > div ul {
+  margin-top: 0;
+  padding-left: 25px;
+}
+.single-park section .meta-box > div ul li {
+  margin-bottom: 5px;
+  line-height: 16px;
+}
+.single-park section .meta-box > div:last-child {
+  margin-bottom: 0;
+}
+.single-park section .meta-box .h4 {
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+.single-park section .meta-box a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+.single-park section .meta-box a:hover {
+  text-decoration: none;
+}
+.single-park section .two-col {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 16px;
+}
+@media screen and (max-width: 767px) {
+  .single-park section .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+.single-park section .detail {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 32px 40px;
+}
+.single-park section .detail h2 {
+  color: #023E4F;
+  margin-bottom: 24px;
+}
+
 .no-found-info {
   padding: 80px 0px 80px 0px;
   text-align: center;

@@ -514,6 +514,98 @@
   }
 }
 
+// parks page
+.parks-grid {
+  .img_text_card_row {
+    --bs-gutter-x: 12px;
+    row-gap: 24px;
+    .text-img-wrap {
+      border-radius: 0 0 15px 15px;
+      box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.25);
+      .text_card_block {
+        padding: 8px 16px;
+        .meta{
+          font-size: 14px;
+          line-height: 22px;
+          font-weight: 300;
+          b{
+            font-weight: 500;
+            color: $black;
+            display: block;
+          }
+        }
+        .location{
+          a{
+            font-size: 16px;
+          }
+        }
+      }
+    }
+  }
+}
+// parks page
+
+// parks detail
+.single-park{
+  .featured-img{
+    border-radius: 15px;
+  }
+  section{
+    padding-top: 24px;
+    padding-bottom: 24px;
+    .meta-box{
+      padding: 24px 16px 24px 32px;
+      border-radius: 15px;
+      background: $tertiary;
+      >div{
+        margin-bottom: 24px;
+        font-size: 14px;
+        color: $white;
+        ul{
+          margin-top: 0;
+          padding-left: 25px;
+          li{
+            margin-bottom: 5px;
+            line-height: 16px;
+          }
+        }
+        &:last-child{
+          margin-bottom: 0;
+        }
+      }
+      .h4{
+        margin-bottom: 8px;
+        color: $white;
+      }
+      a{
+        color: $white;
+        text-decoration: underline;
+        &:hover{
+          text-decoration: none;
+        }
+      }
+    }
+    .two-col{
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+      @media screen and (max-width:767px) {
+        grid-template-columns: 1fr;
+      }
+    }
+    .detail{
+      background: $white;
+      border-radius: 15px;
+      padding: 32px 40px;
+      h2{
+        color: #023E4F;
+        margin-bottom: 24px;
+      }
+    }
+  }
+}
+// parks detail
+
 // ===== 404 starts =====
 .no-found-info {
   padding: 80px 0px 80px 0px;
