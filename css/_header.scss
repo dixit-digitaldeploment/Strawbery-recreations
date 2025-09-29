@@ -19,6 +19,7 @@
         color: $black;
         font-weight: bold;
         margin-right: 0px;
+        padding: 8px 0;
         img {
             margin-right: 10px;
             width: 319px;
@@ -55,6 +56,7 @@
     .top_header {
         // background: #ECECEC;
         width: 100%;
+        padding-bottom: 8px;
     }
     .top_header_cont {
         margin-left: auto;
@@ -73,6 +75,10 @@
                 background: #0a7d8c;
                 color: $white;
                 border-color: #0a7d8c;
+                &:hover {
+                    background: #a6192e;
+                    border-color: #a6192e;
+                }
             }
         }
     }
@@ -95,6 +101,22 @@
         align-items: center;
         li {
             margin-right: 7px;
+            &:last-child {
+                a {
+                    background: #f1ac3c;
+                    img {
+                        filter: brightness(0) saturate(100%);
+                    }
+                    &:hover {
+                        color: $black;
+                        background: #a6192e;
+                        img {
+                            filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%)
+                                hue-rotate(341deg) brightness(108%) contrast(103%);
+                        }
+                    }
+                }
+            }
         }
         a {
             width: 35px;
@@ -165,6 +187,10 @@
             background: #023e4f;
             color: $white;
             border-color: #023e4f;
+            &:hover {
+                background: #a6192e;
+                border-color: #a6192e;
+            }
         }
         .soc_nav_wrap {
             display: flex;

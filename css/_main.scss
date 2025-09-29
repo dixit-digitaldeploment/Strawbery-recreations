@@ -292,11 +292,17 @@
   .event-row {
     row-gap: 32px;
   }
+  @media screen and (max-width:767px){
+    padding-top: 0; 
+    padding-bottom: 0;
+  }
 }
 
 // dates-newsletters
 
 .dates-newsletters {
+  padding: 40px 0;
+  padding-bottom: 80px;
   .two-columns {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -472,6 +478,9 @@
     padding: 24px 48px;
     h2 {
       color: white;
+      margin: auto;
+      margin-bottom: 10px;
+      max-width: 440px;
     }
     p {
       color: $white;
@@ -479,13 +488,14 @@
     }
     .btn_sm {
       width: 100%;
+      max-width:357px;
+      margin: auto;
+      display: block;
     }
   }
-}
-
-.section-padding {
-  padding-top: 40px;
-  padding-bottom: 40px;
+  @media screen and (max-width:767px) {
+    padding-bottom: 32px;
+  }
 }
 
 .title_sm {

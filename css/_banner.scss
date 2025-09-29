@@ -184,6 +184,8 @@
         grid-template-columns: repeat(5, 150px);
         justify-content: center;
         align-items: center;
+        gap: 24px;
+        width: 100%;
     }
     .btn_card {
         // padding: 32px 24px;
@@ -234,12 +236,14 @@
     }
     @include md {
         margin-top: 0px;
-        padding: 5px 0;
+        padding: 5px 0 16px;
         .btn_wrapper {
             display: grid;
             grid-template-columns: repeat(1, 1fr);
             justify-content: center;
             align-items: center;
+            padding: 0 5px;
+            gap:0;
         }
         .btn_card {
             // padding-left: 16px;

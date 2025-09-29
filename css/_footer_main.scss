@@ -47,10 +47,16 @@
             margin-bottom: 8px;
             padding: 16px 24px;
             font-weight: 400;
+            color: $black;
+            &:hover {
+                // background-color: $white;
+                color: $white;
+            }
             &.red {
                 background-color: $primary;
                 border-color: $primary;
-                &:hover{
+                color: $white;
+                &:hover {
                     background-color: $white;
                     color: $primary;
                 }
@@ -58,7 +64,8 @@
             &.orange {
                 background-color: $orange;
                 border-color: $orange;
-                &:hover{
+                color: $white;
+                &:hover {
                     background-color: $primary;
                     border-color: $primary;
                 }
@@ -66,7 +73,8 @@
             &.blue {
                 background-color: $tertiary;
                 border-color: $tertiary;
-                &:hover{
+                color: $white;
+                &:hover {
                     background-color: $primary;
                     border-color: $primary;
                 }
