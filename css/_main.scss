@@ -292,8 +292,8 @@
   .event-row {
     row-gap: 32px;
   }
-  @media screen and (max-width:767px){
-    padding-top: 0; 
+  @media screen and (max-width: 767px) {
+    padding-top: 0;
     padding-bottom: 0;
   }
 }
@@ -488,12 +488,12 @@
     }
     .btn_sm {
       width: 100%;
-      max-width:357px;
+      max-width: 357px;
       margin: auto;
       display: block;
     }
   }
-  @media screen and (max-width:767px) {
+  @media screen and (max-width: 767px) {
     padding-bottom: 32px;
   }
 }
@@ -726,6 +726,15 @@
   justify-content: center;
   align-items: center;
   padding: 10px 15px 10px 15px;
+  gap: 16px;
+  > span {
+    color: #1e1e1e;
+
+    font-family: $primary-font;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+  }
   .h6 {
     margin-right: 15px;
     margin-bottom: 0px;
@@ -773,40 +782,42 @@
       border-radius: 0;
       width: 325px;
       box-shadow: none !important;
+      background: none;
     }
     .probox {
-      border: 1px solid #000 !important;
+      border-radius: 5px !important; 
+      border: 2px solid #e6e4e4 !important;
       overflow: visible !important;
       height: auto;
-      width: 185px;
+      width: 325px;
       background: #fff !important;
     }
     .proinput input.orig {
-      font-size: 14px !important;
-      color: #000102 !important;
+      font-size: 16px !important;
+      color: rgba(44, 44, 44, 0.75) !important;
       border-bottom: 0 !important;
       padding-bottom: 4px !important;
-      font-weight: normal !important;
+      font-weight: 300 !important;
     }
     ::-webkit-input-placeholder {
-      font-size: 14px !important;
-      color: #000102 !important;
-      font-weight: normal !important;
+      font-size: 16px !important;
+      color: rgba(44, 44, 44, 0.75) !important;
+      font-weight: 300 !important;
     }
     ::-moz-placeholder {
-      font-size: 14px !important;
-      color: #000102 !important;
-      font-weight: normal !important;
+      font-size: 16px !important;
+      color: rgba(44, 44, 44, 0.75) !important;
+      font-weight: 300 !important;
     }
     :-ms-input-placeholder {
-      font-size: 14px !important;
-      color: #000102 !important;
-      font-weight: normal !important;
+      font-size: 16px !important;
+      color: rgba(44, 44, 44, 0.75) !important;
+      font-weight: 300 !important;
     }
     :-moz-placeholder {
-      font-size: 14px !important;
-      color: #000102 !important;
-      font-weight: normal !important;
+      font-size: 16px !important;
+      color: rgba(44, 44, 44, 0.75) !important;
+      font-weight: 300 !important;
     }
     .promagnifier {
       background: none !important;
@@ -871,13 +882,11 @@
 
 .acc__card {
   // border-radius: 5px;
-  background: var(--White, #fff);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
   margin-bottom: 12px;
 }
 
 .acc__title {
-  border-radius: 5px;
+  // border-radius: 5px;
   display: flex;
   align-items: center;
   min-height: 55px;
@@ -886,6 +895,8 @@
   padding-right: 40px;
   cursor: pointer;
   position: relative;
+  background: var(--White, #fff);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
   h3 {
     margin: 0px;
     color: $black;
@@ -910,6 +921,7 @@
   }
   &:hover {
     // background: #d8790d;
+    box-shadow: 0 0px 1px 1px #023e4f;
     h3 {
       text-decoration: none;
     }
@@ -924,6 +936,8 @@
   border-top: 0;
   padding: 16px 16px;
   background: #fff;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
+  margin-top: 2px;
   // padding-top: 24px;
 }
 
@@ -1057,7 +1071,7 @@
         margin: 0;
       }
     }
-    @media ((max-width:767px)) {
+    @media ((max-width: 767px)) {
       padding: 24px;
     }
   }
@@ -2659,3 +2673,18 @@ p.date {
     }
   }
 }
+
+
+.ajaxsearchpro {
+  background: #FFF !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25) !important;
+  padding: 0 8px !important;
+  .item{
+    padding: 16px 6px;
+    border-bottom: 1px solid #E6E4E4;
+  }
+  @media (max-width: 1199.9px) {
+    padding: 0 0px !important;
+  }
+}
+

@@ -99,6 +99,15 @@
             // margin-right: 4px;
             &:last-child {
                 margin-right: 0;
+                a {
+                    background: #f1ac3c;
+                    filter: brightness(0) saturate(100%);
+                    &:hover {
+                        background: $primary;
+                        filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(216deg)
+                            brightness(107%) contrast(107%);
+                    }
+                }
             }
             a {
                 display: flex;

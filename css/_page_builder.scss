@@ -22,19 +22,21 @@
 }
 
 .gform_button {
-    background: $secondary !important;
+    background: #A6192E !important;
     color: $white !important;
     font-size: 18px !important;
-    font-weight: 700;
+    font-weight: 500;
     position: relative;
     padding: 10px 15px;
     text-transform: uppercase;
-    border-radius: 0px !important;
-    border: 0;
+    border-radius: 5px !important;
+    border: 2px solid #A6192E;
     &::after {
     }
     &:hover {
-        background: $red-hover !important;
+        background: $white !important;
+        color: #A6192E !important;
+        border-color: #A6192E !important;
         text-decoration: none !important;
     }
 }
@@ -43,21 +45,29 @@
     min-width: 50px;
 }
 
-.wp-block-button__link {
+.wp-block-button__link,
+.kb-button {
     background: $secondary !important;
-    color: $white !important;
+    color: $black !important;
     font-size: 18px !important;
-    font-weight: 700;
+    font-weight: 500;
     position: relative;
-    padding: 10px 15px;
+    padding: 14px 48px !important;
     text-transform: uppercase;
-    border-radius: 0px !important;
+    border: 2px solid $secondary !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    line-height: 1.3;
+
     &::after {
     }
-    &:hover {
-        background: $red-hover !important;
+    &:hover,
+    &:focus-within {
+        background: $primary !important;
         text-decoration: none !important;
         opacity: 1 !important;
+        color: $white !important;
+        border-color: $primary !important;
     }
 }
 
@@ -396,6 +406,8 @@
             }
         }
         &:hover {
+            border: 1px solid var(--023E4F-dark-peacock, #023e4f);
+            // box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
         }
         &.no-img {
             .btn_sm {
@@ -527,9 +539,9 @@ h2 + .expand_img_grid {
             font-size: 16px;
             font-style: normal;
             font-weight: 600;
-            margin-bottom: 3px;
+            margin-bottom: 5px;
             color: $black;
-            min-height: 40px;
+            // min-height: 40px;
         }
         .job_title {
             font-size: 14px;
@@ -718,6 +730,9 @@ h2 + .expand_img_grid {
             z-index: 9;
             img {
                 max-width: 20px;
+                // filter: brightness(0) saturate(100%) invert(22%) sepia(1%) saturate(0%) hue-rotate(91deg) brightness(93%) contrast(90%);
+                filter: brightness(0) saturate(100%) invert(12%) sepia(4%) saturate(17%) hue-rotate(316deg)
+                    brightness(97%) contrast(86%);
             }
             &:hover {
                 background: $secondary;
@@ -780,7 +795,7 @@ h2 + .expand_img_grid {
         margin-bottom: 50px;
         position: relative;
     }
-    .howto_box{
+    .howto_box {
         display: flex;
         gap: 16px;
     }
@@ -816,7 +831,7 @@ h2 + .expand_img_grid {
             font-size: 28px;
             // border: 2px solid $black;
         }
-        .desc{
+        .desc {
             flex: 1;
         }
         .how_title {
@@ -857,9 +872,9 @@ h2 + .expand_img_grid {
         align-items: center;
         font-size: 18px;
         padding: 24px 32px;
-        background-color: #F9E3BE;
+        background-color: #f9e3be;
         border-radius: 8px;
-        border: 3px solid var(--F1AC3C-Golden-Yellow, #F1AC3C);
+        border: 3px solid var(--F1AC3C-Golden-Yellow, #f1ac3c);
         font-weight: 500;
         height: 100%;
         position: relative;
@@ -869,7 +884,7 @@ h2 + .expand_img_grid {
         &:hover {
             background-color: $secondary;
             text-decoration: none;
-
+            border-color: #F9E3BE;
         }
     }
 }
@@ -938,7 +953,7 @@ h2 + .expand_img_grid {
 // ===== Page builder icon Button List ends =====
 // ===== Page builder Contact Card starts =====
 .contactcard_row {
-    --bs-gutter-x:8px;
+    --bs-gutter-x: 8px;
 }
 
 .contact_col {
@@ -963,25 +978,25 @@ h2 + .expand_img_grid {
     border-radius: 15px;
     background: $primary;
     color: $white;
-    a{
+    a {
         color: $white;
         text-decoration: underline;
-        &:hover{
+        &:hover {
             color: $white;
             text-decoration: none;
         }
     }
-    .doc_block{
+    .doc_block {
         display: flex;
         align-items: flex-start;
-        img{
+        img {
             margin-top: 4px;
         }
-        span{
+        span {
             flex: 1;
         }
-        &:hover{
-            img{
+        &:hover {
+            img {
                 filter: unset;
             }
         }
@@ -1057,29 +1072,29 @@ h2 + .expand_img_grid {
 .wp-block-kadence-accordion {
     padding-bottom: 20px;
     .wp-block-kadence-pane {
-        box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.25);
-        background: #fff;
-        border-radius: 5px;
+        border-radius: 0px;
     }
     .kt-blocks-accordion-header {
         border: 0 !important;
-        background: none !important;
         padding: 15px;
         outline: none;
+        background: var(--White, #fff) !important;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
         &:focus-visible {
             outline: 1px solid $primary;
         }
         .kt-blocks-accordion-title {
-            font-size: 21px;
-            font-weight: 700;
-            color: $primary;
-            text-transform: uppercase;
-            font-family: "Proxima Nova Th";
+            font-size: 16px;
+            font-weight: 400;
+            color: $black;
+            // text-transform: uppercase;
+            // font-family: "Proxima Nova Th";
         }
         &:hover {
+            box-shadow: 0 0 1px 1px #023e4f;
             .kt-blocks-accordion-title {
-                text-decoration: underline;
-                color: $secondary;
+                // text-decoration: underline;
+                // color: $secondary;
             }
             .kt-blocks-accordion-icon-trigger {
             }
@@ -1100,6 +1115,7 @@ h2 + .expand_img_grid {
     .kt-blocks-accordion-icon-trigger {
         background-image: url(../img/select-arrow.svg);
         background-repeat: no-repeat;
+        background-size: contain;
         background-position: center;
     }
     .kt-blocks-accordion-icon-trigger:before,
@@ -1108,9 +1124,12 @@ h2 + .expand_img_grid {
         display: none;
     }
     .kt-accordion-panel-inner {
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
         border: 0;
-        padding: 16px 16px;
-        padding-bottom: 8px;
+        padding: 32px;
+        padding-top: 16px;
+        background: #fff;
+        margin-top: 2px;
     }
 }
 
@@ -1140,17 +1159,17 @@ h2 + .expand_img_grid {
             }
         }
         .kt-tabs-content-wrap {
-            border-top: 1px solid #504d49;
+            // border-top: 1px solid #504d49;
         }
         .kt-title-item {
             margin-right: 4px !important;
             border: 0 !important;
             .kt-tab-title {
-                color: $black !important;
+                color: #404040 !important;
                 text-align: center;
-                font-size: 21px !important;
-                font-family: "Proxima Nova Th";
-                font-weight: bold !important;
+                font-size: 16px !important;
+                font-family: $primary-font;
+                font-weight: 500 !important;
                 width: 100%;
                 height: 100%;
                 display: flex !important;
@@ -1159,32 +1178,35 @@ h2 + .expand_img_grid {
                 position: relative;
                 overflow: visible !important;
                 border: 0 !important;
-                padding: 15px 15px !important;
-                border-radius: 0px !important;
-                background: #efefef !important;
+                border-top: 1px solid #c4c3c3 !important;
+                border-right: 1px solid #c4c3c3 !important;
+                border-left: 1px solid #c4c3c3 !important;
+                padding: 15px !important;
+                background: #d6d6d6 !important;
                 text-transform: uppercase;
-                border-radius: 5px 5px 0px 0px !important;
-                min-width: 175px;
+                border-radius: 0px !important;
+                min-width: 196px;
+                line-height: normal;
                 &:focus {
                     outline: 0;
                 }
                 p {
-                    font-size: 21px !important;
+                    font-size: inherit !important;
                 }
                 @include md {
                 }
                 &:hover {
-                    background: $secondary !important;
-                    color: $white !important;
+                    background: #f1ac3c !important;
+                    color: #2c2c2c !important;
                     p {
-                        color: $white !important;
+                        color: #2c2c2c !important;
                     }
                 }
             }
             &.kt-tab-title-active {
                 .kt-tab-title {
-                    color: #fff !important;
-                    background: $primary !important;
+                    color: $black !important;
+                    background: $white !important;
                     p {
                         color: $black !important;
                     }
@@ -1203,11 +1225,17 @@ h2 + .expand_img_grid {
         .kt-tab-inner-content {
             border: 0 !important;
             background: none !important;
-            padding: 40px 20px !important;
+            padding: 0px !important;
         }
         .kt-tab-inner-content-inner {
+            border-right: 1px solid #a2a1a1;
+            border-bottom: 1px solid #a2a1a1;
+            border-left: 1px solid #a2a1a1;
+            background: #fff;
             max-width: 900px;
             margin: 0 auto;
+            padding: 40px !important;
+            padding-top: 24px !important;
             .container {
                 padding: 0px;
             }
@@ -1236,12 +1264,15 @@ h2 + .expand_img_grid {
                 width: 25%;
                 .kt-title-item {
                     margin-right: 0px !important;
-                    margin-bottom: 4px !important;
+                    margin-bottom: 0px !important;
                     background: none !important;
                     min-height: 50px;
                     .kt-tab-title {
                         min-height: 50px;
-                        border-radius: 5px !important;
+                        border-radius: 0 !important;
+                        border-top: 1px solid #c4c3c3 !important;
+                        border-bottom: 1px solid #c4c3c3 !important;
+                        border-left: 1px solid #c4c3c3 !important;
                     }
                     &.kt-tab-title-active {
                     }
@@ -1262,8 +1293,20 @@ h2 + .expand_img_grid {
             }
             .kt-tab-inner-content {
                 padding-top: 0px !important;
+                margin-left: -1px;
+
                 @include md {
                     padding-top: 20px !important;
+                }
+            }
+            .kt-tab-inner-content-inner {
+                border: 1px solid #a2a1a1;
+                background: #fff;
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 40px !important;
+                .container {
+                    padding: 0px;
                 }
             }
         }
@@ -1284,37 +1327,43 @@ h2 + .expand_img_grid {
 // ===== Kadence Table  Starts =====
 .kb-table {
     width: 100%;
+    border: 1px solid #a2a1a1;
     thead {
         th {
-            background: $primary;
-            font-family: "Proxima Nova Th";
-            font-weight: bold;
-            font-size: 18px;
+            background: #a6192e;
+            font-family: $primary-font;
+            font-weight: 600;
+            font-size: 16px;
             color: #fff;
-            padding: 15px 24px !important;
+            padding: 24px !important;
             border-right: 1px solid #fff;
             p {
-                font-family: "Proxima Nova Th";
+                font-family: $primary-font;
                 font-weight: bold;
                 font-size: 18px;
                 color: #fff;
                 margin-bottom: 0px;
             }
             &:first-child {
-                border-radius: 5px 0px 0px 0px;
+                // border-radius: 5px 0px 0px 0px;
             }
             &:last-child {
-                border-radius: 0px 5px 0px 0px;
+                // border-radius: 0px 5px 0px 0px;
             }
         }
     }
     tbody {
         td {
-            padding: 15px 24px !important;
-            background: #efefef;
-            border-right: 1px solid #504d49;
+            padding: 16px !important;
+            background: #f1f1f1;
+            border-right: 0.5px solid #e4e4e4;
             p {
                 margin: 0px;
+            }
+        }
+        tr:nth-child(even) {
+            td {
+                background: #ffffff;
             }
         }
         tr:last-child {
@@ -1588,6 +1637,14 @@ h2 + .expand_img_grid {
 
 //goform general
 .gform_wrapper.gravity-theme {
+    border-radius: 15px;
+    background: var(--F1AC3C-Golden-Yellow, #f1ac3c);
+    max-width: 816px;
+    padding: 32px 40px;
+    margin: 0 auto;
+    @media (max-width:816px) {
+        margin: 0 25px;
+    }
     input[type="color"],
     input[type="date"],
     input[type="datetime-local"],
@@ -1604,22 +1661,26 @@ h2 + .expand_img_grid {
     input[type="week"],
     select,
     textarea {
-        border: 1px solid $black;
+        border: 0px solid $black;
         background-color: #fff;
         min-height: 40px;
-        padding: 10px;
+        padding: 16px !important;
         border-radius: 0px;
         width: 100%;
+        font-weight: 300;
         @include md {
-            font-size: 12px;
+            // font-size: 12px;
         }
+    }
+    .gform_fields{
+        gap: 8px;
     }
     .gfield_required {
         color: #ea0029 !important;
         font-weight: 500 !important;
     }
     .gform_footer {
-        justify-content: center;
+        justify-content: flex-start;
         padding-top: 0px !important;
     }
     textarea.small {
