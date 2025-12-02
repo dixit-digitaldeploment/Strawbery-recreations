@@ -33,12 +33,12 @@
     video,
     .wp-video {
         width: 100% !important;
-        max-height: calc(100vh - 150px);
-        min-height: 500px;
+        max-height: calc(100vh - 170px);
+        height: 600px;
         -o-object-fit: cover;
         object-fit: cover;
-        position: relative;
-        z-index: 9;
+        // position: relative;
+        // z-index: 9;
     }
     .caption_wrap {
         display: flex;
@@ -174,9 +174,9 @@
     position: relative;
     z-index: 9;
     a {
-        text-decoration: none;
+        // text-decoration: none;
         &:hover {
-            text-decoration: none;
+            // text-decoration: none;
         }
     }
     .btn_wrapper {

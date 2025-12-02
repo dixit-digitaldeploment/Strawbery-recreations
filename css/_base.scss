@@ -141,6 +141,35 @@ strong {
     font-weight: 700;
 }
 
+#skip-link:focus-visible {
+    top: 0;
+    background-color: #05668d;
+}
+#skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    color: #fff;
+    padding: 10px;
+    z-index: 1000;
+    transition: top 0.3s ease;
+}
+
+// a:focus-within,
+// button:focus-visible,
+// button:focus-within {
+//     outline: 3px auto #0055a5 !important;
+//     outline-offset: 0;
+// }
+
+a,button,[role=button],input{
+    &:focus{
+        outline: none;
+    }
+    &:focus-visible{
+        outline: 1px auto #000 ;  
+    }
+}
 //general rules
 .link {
     font-size: 16px;
@@ -330,7 +359,7 @@ select {
     background-repeat: no-repeat;
     -webkit-appearance: none;
     -moz-appearance: none;
-    background-position: top 18px right 12px;
+    background-position: top 22px right 12px;
     min-width: 130px;
     background-size: 18px;
     color: $black;

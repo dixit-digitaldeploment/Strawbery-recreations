@@ -68,13 +68,18 @@
         .d-flex {
             gap: 64px;
             .btn_sm {
-                padding: 10px 48px;
+                padding: 10px 40px;
                 font-size: 20px;
                 font-style: normal;
                 font-weight: 400;
                 background: #0a7d8c;
                 color: $white;
                 border-color: #0a7d8c;
+                min-width: 240px;
+                @media screen and (max-width: 1199px) {
+                    padding: 10px;
+                    min-width: unset;
+                }
                 &:hover {
                     background: #a6192e;
                     border-color: #a6192e;
@@ -182,7 +187,7 @@
         }
         gap: 8px;
         .btn_sm {
-            padding: 6px 28px;
+            padding: 6px 10px;
             font-size: 15px;
             font-weight: 300;
             background: #023e4f;
@@ -269,8 +274,16 @@
         }
         .promagnifier {
             background: none !important;
-            border-radius: 0px 0px 0px 0px !important;
+            border-radius: 0px 5px 5px 0px !important;
+            border: 2px solid #ffffff00 !important;
+            margin: -2px !important;
             &:hover {
+                background: #a6192e !important;
+                border-color: #a6192e !important;
+                .innericon {
+                    filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(216deg)
+                        brightness(107%) contrast(107%);
+                }
                 svg {
                 }
             }
@@ -347,7 +360,14 @@
             }
             &:hover {
                 > a {
-                    background: #8b0217;
+                    text-decoration: underline;
+                }
+                @media screen and (min-width: 1200px) {
+                    > a {
+                        background: #fff;
+                        color: #a6192e !important;
+                        text-decoration: none;
+                    }
                 }
             }
             &:last-child > a {
@@ -356,33 +376,34 @@
         .dropdown-menu {
             width: 325px;
             border-radius: 0px;
-            padding: 24px 16px 16px 16px;
+            padding: 16px;
             text-align: left;
             margin-top: 0;
-            left: 50%;
-            transform: translateX(-50%);
+            left: 0%;
+            // transform: translateX(-50%);
             background: #fff;
-            box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
-            border-top: 3px solid #d8612e;
+            box-shadow: 0px 3px 4px 0px #00000040;
+            // border-top: 3px solid #d8612e;
             top: 100%;
             padding-top: 5px;
             border-radius: 0;
             padding-bottom: 15px;
             position: absolute;
+            border: none;
             > li {
                 margin-bottom: 0px;
                 position: relative;
-                border-bottom: 2px solid #d8612e;
+                // border-bottom: 2px solid #d8612e;
                 > a {
                     color: $black;
                     text-align: left;
                     display: block;
-                    padding: 12px 0px;
+                    padding: 8px 0px;
                     font-size: 18px;
-                    font-weight: 700;
+                    font-weight: 400;
                     &:hover {
-                        text-decoration: none;
-                        color: #d8612e;
+                        text-decoration: underline;
+                        color: $black;
                     }
                 }
                 &:last-child {
@@ -437,7 +458,7 @@
             .current_page_item,
             .current-menu-item {
                 a {
-                    background: #8b0217;
+                    // background: #8b0217;
                 }
             }
         }
@@ -479,6 +500,7 @@
                 // color: $primary !important;
                 background: #8b0217;
                 position: relative;
+                color: #fff !important;
                 // &::before {
                 //     content: "";
                 //     position: absolute;
@@ -494,6 +516,11 @@
                 //         width: calc(100% - 0px);
                 //     }
                 // }
+            }
+            .plusMinus {
+                &:after {
+                    color: #fff;
+                }
             }
         }
     }
@@ -547,19 +574,24 @@
         font-size: 15px;
         color: #2c2c2c !important;
         padding: 6px 16px;
+        padding-right: 35px;
         font-weight: 400;
         background-position: top 50% right 10px;
         font-family: $primary-font !important;
         text-transform: none;
         min-height: unset;
         min-width: 130px;
-        background-color: #f1ac3c;
+        background-color: transparent;
         border-radius: 8px;
         option {
             font-size: 16px;
             color: $black;
         }
         &:hover {
+            // background-color: #a6192e;
+            // color:#fff !important;
+            // background-image: url(../img/select-arrow-W.svg);
+            text-decoration: underline;
         }
     }
     select::-ms-expand {
@@ -567,6 +599,11 @@
     }
     > div {
         display: flex;
+        background-color: #f1ac3c;
+        border-radius: 8px;
+        &:hover{
+            // background-color: #a6192e;
+        }
     }
     @media (max-width: 1199.9px) {
         select {
@@ -623,7 +660,8 @@
             width: 100%;
             justify-content: center;
             > * {
-                flex: 0 0 calc(50% - 4px);
+                flex: 0 0 calc(50% - 8px);
+                padding-right: 0;
             }
         }
         .top_inner_menu {
@@ -784,7 +822,7 @@
                     right: 6px;
                     font-weight: 600;
                     font-size: 28px;
-                    color: #1e2859;
+                    color: #1e1e1e;
                 }
                 &.minsicon::after {
                     content: "\2212";

@@ -23,6 +23,7 @@
         display: grid;
         grid-template-columns: 0.8fr 1.2fr 1fr 1fr 1fr;
         margin-bottom: 16px;
+        --bs-gutter-x: 10px;
         @include md {
             grid-template-columns: 1fr;
             text-align: center;
@@ -101,11 +102,15 @@
                 margin-right: 0;
                 a {
                     background: #f1ac3c;
-                    filter: brightness(0) saturate(100%);
+                    img {
+                        filter: brightness(0) saturate(100%);
+                    }
                     &:hover {
                         background: $primary;
-                        filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(216deg)
+                        img{
+                            filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(216deg)
                             brightness(107%) contrast(107%);
+                        }
                     }
                 }
             }

@@ -1,8 +1,13 @@
 //Tribe events
 .tribe-events {
+    max-width: 1200px;
+    .tribe-events-l-container {
+        padding-bottom: 0 !important;
+    }
     /* top searchbar*/
     .tribe-events-header__events-bar {
-        border: 1px solid $black !important;
+        // border: 1px solid $black !important;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
         .tribe-events-c-search__input-control-icon-svg {
             width: 20px;
             display: none;
@@ -11,25 +16,47 @@
             background-image: url(../img/search-blue.svg);
             background-repeat: no-repeat;
             background-position: center left 15px;
+            font-size: 16px !important;
+            font-style: normal;
+            font-weight: 400 !important;
+            text-transform: uppercase;
+            color: #2c2c2c !important;
+            padding: 12px 15px !important;
+            padding-left: 52px !important;
+            &:focus {
+                outline: none;
+            }
             @include md {
                 background-position: center left 0px;
                 padding-left: 30px !important;
             }
         }
         .tribe-events-c-search__button {
-            background: #ebebeb !important;
-            color: #000 !important;
-            font-size: 18px !important;
-            text-transform: uppercase;
-            font-weight: bold;
-            font-family: "Proxima Nova Rg";
+            border-radius: 8px;
+            background: #f1ac3c !important;
+            color: $black !important;
+            font-size: 15px !important;
+            text-transform: capitalize;
+            font-weight: 500;
+            font-family: $primary-font;
             padding: 8px 24px !important;
             &:hover {
-                background: #e1e1e1 !important;
+                background: #a6192e !important;
+                border-radius: 8px !important;
+                color: $white !important;
             }
         }
         .tribe-events-c-events-bar__views {
             // display: none;
+            .tribe-events-c-view-selector__button {
+                padding: 11px !important;
+                .tribe-events-c-view-selector__button-text {
+                    font-size: 14px !important;
+                    font-weight: 400 !important;
+                    color: $black !important;
+                    @include primary-font;
+                }
+            }
         }
     }
     &.tribe-common {
@@ -43,19 +70,20 @@
                     clip: auto;
                     height: auto;
                     width: auto;
-                    font-size: 16px;
-                    font-weight: 700;
-                    color: $primary !important;
+                    font-size: 14px;
+                    font-weight: 400;
+                    color: $black !important;
                     @include primary-font;
-                    text-decoration: underline;
+                    // text-decoration: underline;
                 }
                 .tribe-events-c-events-bar__filter-button {
                     display: flex;
                     align-items: center;
                     svg {
                         margin-right: 8px;
+                        width: 12px;
                         path {
-                            fill: #1e2859 !important;
+                            fill: $black !important;
                         }
                     }
                 }
@@ -63,16 +91,19 @@
         }
         .tribe-events-header__top-bar {
             .tribe-events-c-top-bar__today-button {
-                background: #ebebeb !important;
-                color: #000 !important;
-                font-size: 18px !important;
-                text-transform: uppercase;
-                font-weight: bold;
-                font-family: "Proxima Nova Rg";
-                padding: 6px 24px !important;
+                border-radius: 6px;
+                background: #f1ac3c !important;
+                color: $black !important;
+                font-size: 12px !important;
+                text-transform: capitalize;
+                font-weight: 400;
+                font-family: $primary-font;
+                padding: 7px 9px !important;
                 border: 0;
                 &:hover {
-                    background: #e1e1e1 !important;
+                    background: #a6192e !important;
+                    border-radius: 8px !important;
+                    color: $white !important;
                 }
             }
         }
@@ -80,18 +111,20 @@
     /* top search bar ends*/
     /* date area starts*/
     .tribe-events-header__top-bar {
-        .tribe-events-c-top-bar__datepicker-time {
-            font-size: 36px;
-            font-weight: bold;
+        .tribe-events-c-top-bar__datepicker-time,
+        .tribe-events-c-top-bar__datepicker-separator {
+            font-size: 32px;
+            font-weight: 500;
             color: $black;
-            text-transform: uppercase;
+            text-transform: capitalize;
+            font-family: $primary-font;
         }
         .tribe-events-c-top-bar__datepicker-button-icon-svg {
-            height: 15px;
-            width: 18px;
+            height: 15px !important;
+            width: 18px !important;
             margin-left: 10px;
             path {
-                fill: $primary;
+                fill: $black;
             }
         }
         .tribe-events-c-top-bar__nav-list-item {
@@ -100,7 +133,7 @@
         .tribe-common-c-btn-icon:not(:disabled) {
             svg {
                 path {
-                    fill: $primary;
+                    fill: $black;
                 }
             }
         }
@@ -108,28 +141,70 @@
     /* date area ends*/
     /* filter Bar*/
     .tribe-filter-bar {
+        @media (min-width: 1024px) {
+            width: 300px !important;
+            margin-right: 24px !important;
+        }
+        .tribe-filter-bar__form {
+            background: #fff;
+            padding: 0 16px 24px;
+        }
         .tribe-filter-bar__form-heading {
             color: $black;
-            font-size: 16px;
+            font-size: 18px;
             @include primary-font;
-            font-weight: bold;
+            font-weight: 400;
+        }
+        .tribe-filter-bar-c-clear-button {
+            gap: 6px;
+            align-items: center;
+            svg {
+                display: none;
+            }
+            &::after {
+                content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none"><path d="M9.5 19C12.0196 19 14.4359 17.9991 16.2175 16.2175C17.9991 14.4359 19 12.0196 19 9.5C19 6.98044 17.9991 4.56408 16.2175 2.78249C14.4359 1.00089 12.0196 0 9.5 0C6.98044 0 4.56408 1.00089 2.78249 2.78249C1.00089 4.56408 0 6.98044 0 9.5C0 12.0196 1.00089 14.4359 2.78249 16.2175C4.56408 17.9991 6.98044 19 9.5 19ZM6.19727 6.19727C6.54609 5.84844 7.11016 5.84844 7.45527 6.19727L9.49629 8.23828L11.5373 6.19727C11.8861 5.84844 12.4502 5.84844 12.7953 6.19727C13.1404 6.54609 13.1441 7.11016 12.7953 7.45527L10.7543 9.49629L12.7953 11.5373C13.1441 11.8861 13.1441 12.4502 12.7953 12.7953C12.4465 13.1404 11.8824 13.1441 11.5373 12.7953L9.49629 10.7543L7.45527 12.7953C7.10645 13.1441 6.54238 13.1441 6.19727 12.7953C5.85215 12.4465 5.84844 11.8824 6.19727 11.5373L8.23828 9.49629L6.19727 7.45527C5.84844 7.10645 5.84844 6.54238 6.19727 6.19727Z" fill="%23A6192E"/></svg>');
+                height: 20px;
+            }
         }
         .tribe-filter-bar__filters {
             .tribe-filter-bar-c-filter {
-                border: 1px solid $black;
+                // border: 1px solid $black;
+                // background: #fff !important;
             }
             .tribe-filter-bar-c-filter__toggle {
-                padding: 10px 10px;
+                padding: 16px 0px;
+                .tribe-filter-bar-c-filter__toggle-label {
+                    font-size: 14px !important;
+                    font-style: normal !important;
+                    font-weight: 400 !important;
+                    color: $black !important;
+                }
+            }
+            .tribe-filter-bar-c-filter__container {
+                padding-bottom: 0px !important;
             }
             .tribe-filter-bar-c-filter__filter-fields {
                 padding-left: 10px;
                 padding-right: 10px;
+                .tribe-filter-bar-c-checkbox {
+                    .tribe-common-form-control-checkbox__input {
+                        border: none;
+                    }
+                }
+            }
+            .select2-results {
+                .select2-results__option {
+                    padding: 0 !important;
+                    padding-bottom: 16px !important;
+                    font-weight: 300;
+                }
             }
             .tribe-filter-bar-c-filter__toggle-icon {
                 background-image: url(../img/select-arrow.svg);
                 width: 18px;
                 height: 10px;
                 background-repeat: no-repeat;
+                // display: none;
                 svg {
                     display: none;
                 }
@@ -142,25 +217,44 @@
     /* filter Bar ends */
     /* List area*/
     .tribe-events-calendar-list {
+        @media (min-width: 1024px) {
+            width: calc(100% - 324px) !important;
+        }
         .tribe-events-calendar-list__month-separator {
-            display: none;
+            // display: none;
+            margin-bottom: 16px;
+            .tribe-events-calendar-list__month-separator-text {
+                font-size: 24px;
+                font-style: normal;
+                font-weight: 500;
+                color: $black;
+                font-family: $primary-font;
+            }
+            &::after {
+                background-color: #a6192e;
+            }
         }
         .tribe-events-calendar-list__event-row {
-            border-radius: 5px;
-            box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.15) !important;
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.25) !important;
+            padding: 24px 16px !important;
+            margin: 0 !important;
+            margin-bottom: 16px !important;
+            gap: 24px;
             @include md {
                 flex-wrap: wrap;
-                padding-top: 0 !important;
+                // padding-top: 0 !important;
                 display: grid;
-                grid-template-columns: 60px auto;
-                padding-left: 0px !important;
-                padding-right: 0px !important;
+                grid-template-columns: 1fr;
+                // padding-left: 0px !important;
+                // padding-right: 0px !important;
                 .tribe-events-calendar-list__event-featured-image-wrapper {
                     grid-column: 1/3 !important;
                 }
-                .tribe-events-calendar-list__event-wrapper {}
+                .tribe-events-calendar-list__event-wrapper {
+                }
             }
-            padding: 16px !important;
             .tribe-events-calendar-list__event-wrapper {
                 padding-left: 10px !important;
                 padding-right: 10px !important;
@@ -169,39 +263,66 @@
                 }
             }
             .tribe-events-calendar-list__event-date-tag {
-                min-width: 60px;
-                width: 60px;
+                min-width: 100px;
+                width: 100px;
                 padding-left: 0px !important;
                 padding-right: 0px !important;
                 @include md {
                     width: 100%;
                 }
+                .tribe-events-calendar-list__event-date-tag-datetime {
+                    width: 100px;
+                    height: 100px;
+                    border-radius: 50%;
+                    background: #a6192e;
+                    justify-content: center;
+                }
                 .tribe-events-calendar-list__event-date-tag-weekday {
-                    font-size: 16px !important;
-                    color: $black !important;
+                    font-size: 20px !important;
+                    color: $white !important;
+                    font-weight: 500 !important;
                     font-family: $primary-font !important;
                 }
                 .tribe-events-calendar-list__event-date-tag-daynum {
-                    font-size: 36px !important;
-                    color: $primary !important;
-                    font-family: "Inter", sans-serif !important;
+                    font-size: 38px !important;
+                    color: $white !important;
+                    font-family: $primary-font !important;
                     font-weight: bold !important;
                 }
             }
             .tribe-events-calendar-list__event-details {
                 .tribe-events-calendar-list__event-datetime {
-                    color: #504d49;
+                    color: $black;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 500;
+                    font-family: $primary-font;
+                    > * {
+                        color: $black;
+                        font-size: 16px;
+                        font-style: normal;
+                        font-weight: 500;
+                    }
                 }
                 .tribe-events-calendar-list__event-title {
-                    font-size: 21px;
+                    font-size: 24px;
+                    font-style: normal;
+                    font-weight: 600;
+                    margin: 0;
                     a {
-                        color: $primary;
-                        text-transform: uppercase;
+                        color: $black;
+                        text-transform: none;
+                        font-weight: inherit;
                         &:hover {
-                            color: $red;
-                            border-color: $red;
+                            // color: $red;
+                            text-decoration: underline;
+                            // border-color: $red;
                         }
                     }
+                }
+                .tribe-events-calendar-list__event-venue {
+                    font-size: 16px !important;
+                    color: $black !important;
                 }
                 .tribe-events-status-label {
                     .tribe-events-status-label__text {
@@ -216,6 +337,9 @@
                         text-transform: uppercase;
                     }
                 }
+                .tribe-events-calendar-list__event-description {
+                    display: none !important;
+                }
                 @include md {
                     padding-left: 0px;
                     padding-right: 0px;
@@ -224,6 +348,7 @@
             .tribe-events-calendar-list__event-featured-image-wrapper {
                 padding-left: 0px !important;
                 padding-right: 0px !important;
+                display: none;
             }
             .tribe-events-calendar-list__event {
                 margin-right: -10px !important;
@@ -232,22 +357,356 @@
                     margin-right: 0px !important;
                 }
                 &:not(.has-post-thumbnail) {
-                    .tribe-events-calendar-list__event-details {}
+                    .tribe-events-calendar-list__event-details {
+                    }
+                }
+            }
+            .tec-events-calendar-list__category {
+                border: 0 !important;
+                padding: 0;
+                gap: 4px;
+                .tec-events-calendar-list__category-icon {
+                    width: 11px !important;
+                    height: 11px !important;
+                    border-radius: 0 !important;
+                }
+            }
+            &:hover {
+                .tribe-events-calendar-list__event-details {
+                    .tribe-events-calendar-list__event-title {
+                        a {
+                            text-decoration: underline;
+                        }
+                    }
                 }
             }
         }
     }
+
+    // pro summery
+    .tribe-events-pro-summary {
+        @media (min-width: 1024px) {
+            width: calc(100%) !important;
+            // width: calc(100% - 324px) !important;
+        }
+        .tribe-events-pro-summary__month-separator {
+            // display: none;
+            margin-bottom: 16px;
+            .tribe-events-pro-summary__month-separator-text {
+                font-size: 24px;
+                font-style: normal;
+                font-weight: 500;
+                color: $black;
+                font-family: $primary-font;
+                width: auto;
+            }
+            &::after {
+                display: block;
+                flex: auto;
+                height: 1px;
+                margin-left: 20px;
+                background-color: #a6192e;
+            }
+        }
+        .tribe-events-pro-summary__event-row {
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.25) !important;
+            padding: 24px 16px !important;
+            margin: 0 !important;
+            margin-bottom: 16px !important;
+            gap: 24px;
+            align-items: flex-start !important;
+            @include md {
+                flex-wrap: wrap;
+                // padding-top: 0 !important;
+                display: grid;
+                grid-template-columns: 1fr;
+                // padding-left: 0px !important;
+                // padding-right: 0px !important;
+                .tribe-events-pro-summary__event-featured-image-wrapper {
+                    grid-column: 1/3 !important;
+                }
+                .tribe-events-pro-summary__event-wrapper {
+                }
+            }
+            .tribe-events-pro-summary__event-wrapper {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+                .tribe-events-pro-summary__event-featured-image-link {
+                    opacity: 1 !important;
+                }
+            }
+            .tribe-events-pro-summary__event-header {
+                display: block !important;
+            }
+            .tribe-events-pro-summary__event-date-tag {
+                min-width: 100px;
+                width: 100px;
+                padding-left: 0px !important;
+                padding-right: 0px !important;
+                @include md {
+                    width: 100%;
+                }
+                .tribe-events-pro-summary__event-date-tag-datetime {
+                    width: 100px;
+                    height: 100px;
+                    border-radius: 50%;
+                    background: #a6192e;
+                    justify-content: center;
+                }
+                .tribe-events-pro-summary__event-date-tag-weekday {
+                    font-size: 20px !important;
+                    color: $white !important;
+                    font-weight: 500 !important;
+                    font-family: $primary-font !important;
+                }
+                .tribe-events-pro-summary__event-date-tag-daynum {
+                    font-size: 38px !important;
+                    color: $white !important;
+                    font-family: $primary-font !important;
+                    font-weight: bold !important;
+                }
+            }
+            .tribe-events-pro-summary__event-details {
+                .tribe-events-pro-summary__event-datetime {
+                    color: $black;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 500;
+                    font-family: $primary-font;
+                    > * {
+                        color: $black;
+                        font-size: 16px;
+                        font-style: normal;
+                        font-weight: 500;
+                    }
+                }
+                .tribe-events-pro-summary__event-title {
+                    font-size: 24px;
+                    font-style: normal;
+                    font-weight: 600;
+                    margin: 0;
+                    a {
+                        color: $black;
+                        text-transform: none;
+                        font-weight: inherit;
+                        &:hover {
+                            // color: $red;
+                            text-decoration: underline;
+                            // border-color: $red;
+                        }
+                    }
+                }
+                .tribe-events-pro-summary__event-venue {
+                    font-size: 16px !important;
+                    color: $black !important;
+                }
+                .tribe-events-status-label {
+                    .tribe-events-status-label__text {
+                        color: #9e1616;
+                        font-family: "Inter", sans-serif;
+                        font-weight: bold;
+                        font-size: 16px;
+                        background: #efefef;
+                        padding: 8px;
+                        margin-bottom: 10px;
+                        display: table;
+                        text-transform: uppercase;
+                    }
+                }
+                .tribe-events-pro-summary__event-description {
+                    display: none !important;
+                }
+                @include md {
+                    padding-left: 0px;
+                    padding-right: 0px;
+                }
+            }
+            .tribe-events-pro-summary__event-featured-image-wrapper {
+                padding-left: 0px !important;
+                padding-right: 0px !important;
+                display: none;
+            }
+            .tribe-events-pro-summary__event {
+                margin-right: -10px !important;
+                @include md {
+                    margin-left: 0px !important;
+                    margin-right: 0px !important;
+                }
+                &:not(.has-post-thumbnail) {
+                    .tribe-events-pro-summary__event-details {
+                    }
+                }
+            }
+            .tec-events-calendar-list__category {
+                border: 0 !important;
+                padding: 0;
+                gap: 8px;
+                .tec-events-calendar-list__category-icon {
+                    width: 11px !important;
+                    height: 11px !important;
+                    border-radius: 0 !important;
+                }
+            }
+            &:hover {
+                .tribe-events-pro-summary__event-details {
+                    .tribe-events-pro-summary__event-title {
+                        a {
+                            text-decoration: underline;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    //photo view
+    .tribe-events-pro-photo {
+        .tribe-common-g-row--gutters {
+            margin-left: -8px;
+            margin-right: -8px;
+        }
+        .tribe-events-pro-photo__event {
+            padding-left: 8px !important;
+            padding-right: 8px !important;
+            .evt_card {
+                .img {
+                    aspect-ratio: 3 / 2;
+                    overflow: hidden;
+                    img {
+                        object-fit: cover;
+                        object-position: center;
+                        width: 100%;
+                        aspect-ratio: 3 / 2;
+                    }
+                }
+                .evt_desc {
+                    background: rgb(255, 255, 255);
+                    position: relative;
+                }
+            }
+        }
+        @media (min-width: 1024px) {
+            width: calc(100% - 324px) !important;
+        }
+    }
+
+    // month view
+    .tribe-events-calendar-month {
+        border-radius: 15px;
+        overflow: clip;
+        @media (min-width: 1024px) {
+            width: calc(100% - 324px) !important;
+        }
+        .tribe-events-calendar-month__header tr {
+            background: var(--PMS-187-equivalent, #a6192e);
+            padding: 0;
+            th {
+                vertical-align: middle;
+                text-align: center;
+                width: 100%;
+                padding: 0;
+                .tribe-events-calendar-month__header-column-title-desktop {
+                    font-family: $primary-font !important;
+                    padding: 8px !important;
+                    width: 100% !important;
+                    color: var(--White, #fff) !important;
+                    font-size: 12px !important;
+                    font-style: normal !important;
+                    font-weight: 400;
+                    text-align: center;
+                    text-transform: capitalize;
+                }
+            }
+        }
+        .tribe-events-calendar-month__body {
+            .tribe-events-calendar-month__week {
+                padding: 0 !important;
+                .tribe-events-calendar-month__day {
+                    border-right: 1px solid var(--d-8-d-8-d-8-mid-gray, #d8d8d8);
+                    border-bottom: 1px solid var(--d-8-d-8-d-8-mid-gray, #d8d8d8);
+                    background: #fff;
+                    // &::after {
+                    //     display: none;
+                    // }
+                    .tribe-events-calendar-month__day-cell {
+                        padding: 4px;
+                        .tribe-events-calendar-month__day-date {
+                            color: var(--2c2c2c-site-black, #2c2c2c) !important;
+                            font-family: $primary-font !important;
+                            font-size: 24px !important;
+                            font-style: normal !important;
+                            font-weight: 700 !important;
+                            text-align: center;
+                            opacity: 1;
+                            time {
+                                color: inherit;
+                                a {
+                                    color: inherit;
+                                    font-weight: inherit;
+                                }
+                            }
+                        }
+                        .tribe-events-calendar-month__calendar-event {
+                            padding: 8px 0 !important;
+                            border-bottom: 0.5px solid var(--Grayscale-Gray-300, #c0c0c0);
+                            .tribe-events-calendar-month__calendar-event-datetime {
+                                // font-size: 14px;
+                                // font-style: normal;
+                                font-weight: 600 !important;
+                                // color: #606060;
+                            }
+                            .tribe-events-calendar-month__calendar-event-title a {
+                                // font-size: 16px;
+                                // font-style: normal;
+                                // font-weight: 400;
+                            }
+                        }
+                    }
+                    &--past,&--other-month {
+                        // background: #e0e0e0;
+                        .tribe-events-calendar-month__day-cell {
+                            .tribe-events-calendar-month__day-date {
+                                opacity: 0.65;
+                                color: rgba(44, 44, 44, 0.65) !important;
+                            }
+                        }
+                    }
+                    // &--current {
+                    // 	background: #2c7ea6;
+                    // 	.tribe-events-calendar-month__day-cell {
+                    // 		.tribe-events-calendar-month__day-date {
+                    // 			background: var(--Brand-mid-blue, #fff);
+                    // 			color: $black !important;
+                    // 		}
+                    // 	}
+                    // }
+                }
+            }
+        }
+    }
+
+    .tooltipster-box .tribe-events-calendar-month__calendar-event-tooltip-title-link {
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        color: #023e4f !important;
+        line-height: 1.4 !important;
+    }
     //bottom area
     .tribe-events-calendar-list-nav {
+        padding-top: 24px !important;
+        border-top: 1px solid var(--PMS-187-equivalent, #a6192e) !important;
+        margin-top: 40px;
         .tribe-events-c-nav__list-item {
-            a {
-                color: $primary !important;
-                font-size: 16px;
-                font-weight: bold;
+            a,
+            button {
+                color: $black !important;
+                font-size: 14px;
+                font-weight: 400;
                 font-family: $primary-font;
                 svg {
                     path {
-                        fill: $primary !important;
+                        fill: $black !important;
                     }
                     &.tribe-events-c-nav__prev-icon-svg {
                         margin-right: 10px;
@@ -269,23 +728,25 @@
     }
     .tribe-events-c-subscribe-dropdown {
         .tribe-events-c-subscribe-dropdown__button {
-            color: #fff;
+            color: $black;
             padding: 8px 16px;
             display: inline-block;
             text-align: center;
             position: relative;
-            background: $secondary !important;
+            border-radius: 3px;
+            background: var(--F1AC3C-Golden-Yellow, #f1ac3c) !important;
             border-radius: 0px;
-            font-size: 18px;
+            font-size: 15px;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 500;
             border: 0;
-            text-transform: uppercase;
+            text-transform: normal;
             &:hover {
                 background: #c50105 !important;
                 color: #fff;
                 text-decoration: none;
-                img {}
+                img {
+                }
             }
             img {
                 margin-right: 10px;
@@ -293,6 +754,31 @@
             &:focus {
                 color: #fff;
             }
+        }
+        .tribe-events-c-subscribe-dropdown__list {
+            .tribe-events-c-subscribe-dropdown__list-item {
+                &:hover {
+                    background-color: transparent !important;
+                    a {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+    }
+    .doc_block {
+        display: block;
+        color: #0a7d8c !important;
+        font-size: 16px !important;
+        font-weight: 400 !important;
+        margin-bottom: 10px !important;
+        font-family: "Lexend", sans-serif;
+        img {
+            margin-right: 8px !important;
+            max-width: 20px !important;
+        }
+        &:hover {
+            color: #023e4f !important;
         }
     }
     @include md {
@@ -307,14 +793,14 @@
     @include desk {
         .tribe-events-calendar-list__event-wrapper {
             .tribe-events-calendar-list__event-featured-image-wrapper {
-                width: 30% !important;
+                width: 100% !important;
                 .tribe-events-calendar-list__event-featured-image {
                     aspect-ratio: 248/164;
                     object-fit: cover;
                 }
             }
             .tribe-events-calendar-list__event-details {
-                width: 70% !important;
+                width: 100% !important;
             }
         }
     }
@@ -327,8 +813,10 @@
     .tec-block__single-event {
         margin: 0px;
         .tribe-events-pg-template {
-            max-width: 1230px !important;
-            padding: 0px 15px !important;
+            // max-width: 1230px !important;
+            // padding: 0px 15px !important;
+            max-width: 100% !important;
+            padding: 0px !important;
             overflow: hidden;
             .container {
                 padding: 0px;
@@ -340,13 +828,13 @@
     }
 }
 
-@media (max-width:768px) {
+@media (max-width: 768px) {
     .tribe-events-calendar-list__event-wrapper .tribe-events-calendar-list__event-featured-image-wrapper {
         display: none !important;
     }
 }
 
-@media (max-width:767px) {
+@media (max-width: 767px) {
     .tribe-events-c-events-bar__search-container {
         display: block !important;
         position: static !important;
@@ -356,7 +844,9 @@
         padding: 0px !important;
     }
     .tribe-events-c-events-bar__search-button,
-    .tribe-events.tribe-common .tribe-events-header__events-bar.tribe-events-c-events-bar .tribe-events-c-events-bar__filter-button-container {
+    .tribe-events.tribe-common
+        .tribe-events-header__events-bar.tribe-events-c-events-bar
+        .tribe-events-c-events-bar__filter-button-container {
         display: none !important;
     }
     .tribe-filter-bar {
@@ -367,5 +857,62 @@
     }
     .tribe-events .tribe-events-header__events-bar {
         width: 100%;
+    }
+}
+
+.tribe-common--breakpoint-medium.tribe-events .tribe-events-calendar-month__day:hover::after {
+    background-color: #f1ac3c !important;
+    height: 10px !important;
+}
+
+.tribe-common--breakpoint-medium.tribe-events
+    .tribe-events-c-view-selector--labels
+    .tribe-events-c-view-selector__list-item-icon,
+.tribe-common--breakpoint-medium.tribe-events
+    .tribe-events-header
+    .tribe-events-c-view-selector--tabs
+    .tribe-events-c-view-selector__button {
+    display: flex !important
+;
+    visibility: visible !important;
+}
+.tribe-common--breakpoint-medium.tribe-events
+    .tribe-events-header
+    .tribe-events-c-view-selector--tabs
+    .tribe-events-c-view-selector__content {
+    display: none;
+    height: auto !important;
+    padding: var(--tec-spacer-2) calc(var(--tec-spacer-2) / 2);
+    position: absolute;
+    right: 0;
+    top: 68%;
+    transform: translateY(var(--tec-spacer-3));
+    z-index: var(--tec-z-index-dropdown);
+    min-width: 100px;
+}
+.tribe-events-c-events-bar__views:has(.tribe-events-c-view-selector__button--active)
+    .tribe-events-c-view-selector__content {
+    display: block !important;
+}
+.tribe-common--breakpoint-medium.tribe-events .tribe-events-c-view-selector--tabs .tribe-events-c-view-selector__list {
+    display: block !important;
+    height: 100%;
+}
+.tribe-common--breakpoint-medium.tribe-events
+    .tribe-events-c-view-selector--tabs
+    .tribe-events-c-view-selector__list-item {
+    padding: 0;
+    &.tribe-events-c-view-selector__list-item--active {
+        .tribe-events-c-view-selector__list-item-link {
+            font-weight: 600;
+        }
+    }
+}
+.tribe-common--breakpoint-medium.tribe-events
+    .tribe-events-c-view-selector--tabs
+    .tribe-events-c-view-selector__list-item-link {
+    padding: 5px 0px !important;
+    &::after {
+        display: none !important;
     }
 }

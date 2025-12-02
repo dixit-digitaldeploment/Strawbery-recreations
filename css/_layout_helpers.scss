@@ -56,10 +56,17 @@ figure.aligncenter {
 }
 
 .wp-block-group {
-    padding-top: 40px;
-    padding-bottom: 40px;
-    padding-left: 0px !important;
-    padding-right: 0px !important;
+    // padding-top: 40px;
+    // padding-bottom: 40px;
+    // padding-left: 0px !important;
+    // padding-right: 0px !important;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding: 24px;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    border-radius: 15px;
+    background: #fff;
     clear: both;
     > .document_era {
         .col-md-12 {
@@ -120,6 +127,10 @@ figure.aligncenter {
             }
         }
     }
+    @media (max-width: 1023px){
+        margin-left: 15px !important;
+        margin-right: 15px !important;  
+    }
 }
 
 .wp-block-group.has-background + .wp-block-heading,
@@ -142,7 +153,7 @@ figure.aligncenter {
 
 .wp-block-media-text {
     position: relative;
-    background: #fff;
+    // background: #fff;
     border-radius: 15px;
     .block-editor-block-list__block .wp-block-button__link::after {
         top: 5px !important;
@@ -151,9 +162,10 @@ figure.aligncenter {
         position: relative;
         height: 100%;
         img {
-            object-fit: cover;
+            // object-fit: cover;
             height: 100%;
             aspect-ratio: 5/3;
+            aspect-ratio: 676 / 451;
             border-radius: 15px 0 0 15px;
         }
     }
@@ -165,6 +177,11 @@ figure.aligncenter {
         padding-left: 24px !important;
         padding-right: 24px !important;
         border-radius: 0 15px 15px 0;
+        height: 100%;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
 
         h2 {
             margin-bottom: 15px;
@@ -173,7 +190,10 @@ figure.aligncenter {
             max-width: 600px;
         }
     }
-    + .wp-block-media-text {
+    + p, + ul, + ol {
+       margin-top: 24px; 
+    }
+    + div:not(.wp-block-group) {
         margin-top: 50px;
     }
     + section {
@@ -182,15 +202,33 @@ figure.aligncenter {
     + .wp-block-heading {
         padding-top: 25px;
     }
+    &.has-media-on-the-right {
+        .wp-block-media-text__media {
+            position: relative;
+            height: 100%;
+            img {
+                border-radius: 0 15px 15px 0;
+            }
+        }
+        .wp-block-media-text__content {
+            border-radius: 15px 0 0 15px;
+        }
+    }
     &.alignfull,
     .alignfull & {
         border-radius: 0;
         .wp-block-media-text__content {
             border-radius: 0;
+            > p {
+                max-width: unset;
+            }
         }
         .wp-block-media-text__media {
             img {
                 border-radius: 0;
+                // max-height: 500px;
+                min-height: 500px;
+                object-fit: cover;
             }
         }
     }
@@ -589,7 +627,7 @@ body .is-layout-constrained > .wp-block-group {
             margin-right: auto;
         }
         .wp-block-group:first-of-type:first-child {
-            padding-top: 30px;
+            margin-top: 30px;
         }
         p:first-of-type:first-child,
         h2:first-of-type:first-child,
@@ -601,7 +639,8 @@ body .is-layout-constrained > .wp-block-group {
         ol:first-of-type:first-child,
         section:first-of-type:first-child,
         .wp-block-kadence-tabs:first-of-type:first-child,
-        .wp-block-kadence-accordion:first-of-type:first-child {
+        .wp-block-kadence-accordion:first-of-type:first-child,
+        .wp-block-media-text:first-of-type:first-child {
             padding-top: 40px;
         }
         figure:first-of-type:first-child {
@@ -624,7 +663,9 @@ body .is-layout-constrained > .wp-block-group {
         section:last-of-type:last-child,
         .document_era:last-of-type:last-child,
         .wp-block-media-text:last-of-type:last-child,
-        .wp-block-kadence-accordion:last-of-type:last-child {
+        .wp-block-kadence-accordion:last-of-type:last-child,
+        .wp-block-kadence-tabs:last-of-type:last-child
+         {
             padding-bottom: 40px;
         }
         .wp-block-advgb-columns,
@@ -780,37 +821,37 @@ button.is-pressed {
 #wpcontent {
     .edit-post-visual-editor {
         .wp-block-post-title {
-            font-family: "Proxima Nova Th";
+            font-family: $primary-font;
             font-weight: bold;
         }
         h1.wp-block-post-title {
-            font-size: 42px;
-            font-family: "Proxima Nova Th";
-            font-weight: bold;
+            font-size: 40px;
+            font-family: $primary-font;
+            font-weight: 500;
         }
         h2.wp-block-heading {
-            font-size: 36px;
-            font-family: "Proxima Nova Th";
-            font-weight: bold;
+            font-size: 32px;
+            font-family: $primary-font;
+            font-weight: 600;
         }
         h3.wp-block-heading {
             font-size: 24px;
-            font-family: "Proxima Nova Th";
-            font-weight: bold;
+            font-family: $primary-font;
+            font-weight: 600;
         }
         h4.wp-block-heading {
-            font-size: 21px;
-            font-family: "Proxima Nova Th";
-            font-weight: bold;
+            font-size: 18px;
+            font-family: $primary-font;
+            font-weight: 600;
         }
         h5.wp-block-heading {
-            font-size: 15px;
-            font-family: "Proxima Nova Th";
+            font-size: 16px;
+            font-family: $primary-font;
             font-weight: bold;
         }
         h6.wp-block-heading {
             font-size: 14px;
-            font-family: "Proxima Nova Th";
+            font-family: $primary-font;
             font-weight: bold;
         }
     }
@@ -979,8 +1020,62 @@ legend.gform-field-label {
 }
 
 .gm-style .gm-style-iw-c {
-    padding: 30px !important;
+    padding: 0px !important;
     min-width: 320px;
+    width: 300px !important;
+    border-radius: 0 0 15px 15px !important;
+    max-height: unset !important;
+    box-shadow: none;
+    background: none;
+    .img_text_card_row .text-img-wrap .img_card_block {
+        &::before {
+            // content: "";
+            // width: 100%;
+            // height: 100%;
+            // background: #0000003b;
+            // position: absolute;
+        }
+        img {
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            filter: brightness(0.75);
+        }
+    }
+    .gm-style-iw-chr {
+        .gm-style-iw-ch {
+            padding: 0 !important;
+        }
+        button {
+            position: absolute !important;
+            right: 0 !important;
+            z-index: 9;
+            opacity: 1;
+            span {
+                mask-image: unset !important;
+                content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 18C11.3869 18 13.6761 17.0518 15.364 15.364C17.0518 13.6761 18 11.3869 18 9C18 6.61305 17.0518 4.32387 15.364 2.63604C13.6761 0.948212 11.3869 0 9 0C6.61305 0 4.32387 0.948212 2.63604 2.63604C0.948212 4.32387 0 6.61305 0 9C0 11.3869 0.948212 13.6761 2.63604 15.364C4.32387 17.0518 6.61305 18 9 18ZM5.87109 5.87109C6.20156 5.54063 6.73594 5.54063 7.06289 5.87109L8.99648 7.80469L10.9301 5.87109C11.2605 5.54063 11.7949 5.54063 12.1219 5.87109C12.4488 6.20156 12.4523 6.73594 12.1219 7.06289L10.1883 8.99648L12.1219 10.9301C12.4523 11.2605 12.4523 11.7949 12.1219 12.1219C11.7914 12.4488 11.257 12.4523 10.9301 12.1219L8.99648 10.1883L7.06289 12.1219C6.73242 12.4523 6.19805 12.4523 5.87109 12.1219C5.54414 11.7914 5.54063 11.257 5.87109 10.9301L7.80469 8.99648L5.87109 7.06289C5.54063 6.73242 5.54063 6.19805 5.87109 5.87109Z" fill="white" fill-opacity="0.75"/></svg>') !important;
+                mask-repeat: no-repeat;
+                width: 18px !important;
+                height: 18px !important;
+                background: none;
+            }
+        }
+    }
+    .gm-style-iw-d {
+        overflow: hidden !important;
+        max-height: unset !important;
+    }
+    .text_card_block {
+        padding: 8px 16px 16px;
+        h3 {
+            color: var(--023E4F-dark-peacock, #023e4f);
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 600;
+        }
+        p {
+            margin-bottom: 5px;
+        }
+    }
 }
 
 #wpcontent .acp-sh-container.-sticky {
